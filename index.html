@@ -430,12 +430,15 @@ class Component extends DCLogic {
       t: tx, w: i < 2 ? 700 : 400, color: ri === 1 && i === 4 ? acc : (i === 0 ? muted : ink)
     })));
     const prayer = [
-      ['9월', '이기형 장로', '이성희 권사', '김은숙 사모', '성기옥 권사', '—'],
-      ['10월', '김준회 장로', '엄선진 권사', '성기옥 권사', '서화숙 사모', '—'],
-      ['11월', '김은숙 사모', '김준회 장로', '이성희 권사', '이성자 권사', '이기형 장로']
+      ['12월', '엄선진 권사', '서화숙 사모', '성기옥 권사', '이기형 장로', '—'],
+      ['1월', '김준회 장로', '엄선진 권사', '성기옥 권사', '서화숙 사모', '이기형 장로'],
+      ['2월', '김은숙 사모', '김준회 장로', '이성희 권사', '이성자 권사', '—'],
+      ['3월', '엄선진 권사', '서화숙 사모', '성기옥 권사', '이기형 장로', '—']
     ];
+    // 이번 주 순서 강조: data.js의 주보 날짜(예: "2026년 12월 27일")로 자동 계산
+    const [, bMonth, bDay] = (d.date || '').match(/(\d+)월\s*(\d+)일/) || [];
     const prayerCells = prayer.flatMap((r, ri) => r.map((tx, i) => {
-      const now = ri === 1 && i === 4;
+      const now = r[0] === `${bMonth}월` && i === Math.ceil(bDay / 7);
       return { t: tx, w: i === 0 || now ? 700 : 400, color: now ? acc : (i === 0 ? muted : ink), bg: now ? '#f6e6da' : 'transparent' };
     }));
     const tints = ['#f3e4d6', '#e8eedf', '#ece6f0', '#f5ead0', '#e2ebee'];
@@ -478,13 +481,13 @@ class Component extends DCLogic {
         { name: '주일오전예배', time: '주일 오전 11:00' },
         { name: '수요예배', time: '수요일 오후 7:00' },
         { name: '금요 성경통독', time: '금요일 오후 7:00' },
-        { name: '주일 성경공부', time: '매월 첫 주 오후 1:30' }
+        { name: '주일 성경공부', time: '격주 오후 1:30' }
       ],
       studyCells, prayerCells, missions,
       staff: [
         { role: '원로목사', name: '김광준' }, { role: '담임목사', name: '김태윤' },
         { role: '장로', name: '이기형' }, { role: '장로', name: '김준회' },
-        { role: '성가반주', name: '정경자 · 김민경' }
+        { role: '성가반주', name: '김민경' }
       ]
     };
   }
