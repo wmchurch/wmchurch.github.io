@@ -7,7 +7,7 @@
 
 const SITE_DATA = {
   // ── 주보 발행 정보 ──
-  issue: "제 25권 52호",
+  issue: "제 25권 53호",
   date: "2026년 12월 27일",
   bulletinPdf: "bulletins/2026-12-27.pdf",
 
